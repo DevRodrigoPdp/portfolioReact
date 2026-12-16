@@ -18,7 +18,7 @@
 }
 /* toma el color de la página actual */
 .album-header--blue { background: var(--blue); color: var(--on-blue); border-bottom-color: rgb(243 242 238 / 0.3); }
-.album-header--ink  { background: var(--ink);  color: var(--paper);   border-bottom-color: rgb(243 242 238 / 0.15); }
+.album-header--ink  { background: var(--ink);  color: var(--paper);   border-bottom-color: rgb(21 21 21 / 0.10); }
 .album-header :focus-visible { outline-color: currentColor; }
 
 .ah-name { justify-self: start; font-weight: 700; }

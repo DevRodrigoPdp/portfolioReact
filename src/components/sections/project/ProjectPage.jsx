@@ -1,8 +1,8 @@
-import { m } from 'framer-motion';
 import { useLanguage } from '../../../context/LanguageContext';
 import { publishedProjects as projects } from '../../../data/data';
 import { Page } from '../../album/Page';
-import { Lines, Fade, ease, revealOnView } from '../../album/Reveal';
+import { BlobImage } from '../../album/BlobImage';
+import { Lines, Fade } from '../../album/Reveal';
 import { pad } from '../../album/albumContext';
 import './project.css';
 
@@ -45,23 +45,19 @@ export function ProjectPage(props) {
         </Fade>
       </header>
 
-      {/* La foto se descubre de abajo arriba. Quien detecta la entrada es el contenedor:
-          un elemento recortado al 100% no "intersecta" y la animación nunca arrancaría. */}
-      <m.div className="project-photo" {...revealOnView(0.25)}>
-        <m.a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project-photo-link"
-          variants={{
-            hidden: { clipPath: 'inset(100% 0 0 0)' },
-            shown: { clipPath: 'inset(0% 0 0 0)', transition: { duration: 1.2, ease, delay: 0.1 } },
-          }}
-        >
-          {p.cover && <img src={p.cover} alt="" loading="lazy" decoding="async" />}
-          <span className="sr-only">{cta} {p.title} ({t('newTab')})</span>
-        </m.a>
-      </m.div>
+      <div className="project-photo">
+        {p.cover && (
+          <BlobImage
+            src={p.cover}
+            alt=""
+            href={href}
+            blobIndex={n - 1}
+            delay={0.2}
+          />
+        )}
+        <span className="sr-only">{cta} {p.title} ({t('newTab')})</span>
+        <span className="project-num" aria-hidden="true">{pad(n)}</span>
+      </div>
 
       <dl className="spec">
         {spec.map(([k, v], i) => (

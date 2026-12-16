@@ -30,7 +30,7 @@
   line-height: 0.8;
   letter-spacing: -0.03em;
   /* color sólido: con transparencia, donde dos letras se tocan la zona se ve más clara */
-  color: #252524;
+  color: rgba(10, 9, 6, 0.06);
   pointer-events: none;
   user-select: none;
 }

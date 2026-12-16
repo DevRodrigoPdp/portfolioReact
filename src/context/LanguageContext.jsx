@@ -7,7 +7,7 @@ const translations = {
     selectedWorks: 'TRABAJOS SELECCIONADOS',
     about: 'SOBRE MÍ',
     location: 'MADRID, ES',
-    available: 'DISPONIBLE PARA FREELANCE',
+    available: 'DISPONIBLE',
     
     // Projects metadata labels
     media: 'STACK',
@@ -28,14 +28,15 @@ const translations = {
     plataformaWeb: 'PLATAFORMA WEB',
     
     // About section
-    aboutText: 'Desarrollador Frontend especializado en interfaces limpias, rápidas y experiencias digitales de alto impacto. Me apasiona transformar diseños en experiencias funcionales y optimizadas.',
+    aboutText: 'Desarrollador de software especializado en web y Android. Uso IA como multiplicador de velocidad: más entrega, misma exigencia técnica.',
     experiencia: 'Experiencia',
     formacion: 'Formación',
     stack: 'Stack',
     
     // Experience
     aegon: 'Aegon Seguros',
-    aegonRole: 'Frontend, 2026-Actualmente',
+    aegonRole: 'Desarrollador Frontend',
+    aegonDesc: 'Desarrollo de aplicaciones web con Angular para la plataforma de seguros digitales de Aegon España. Implementación de componentes, optimización de rendimiento e integración con APIs REST.',
     fractalia: 'Fractalia Systems',
     fractaliaRole: 'Soporte y Mantenimiento, 2023',
     
@@ -72,14 +73,14 @@ const translations = {
     pWorks: 'Trabajos',
     pContact: 'Contacto',
     edition: 'Edición 2026',
-    coverTitle: 'Portfolio de desarrollo frontend',
+    coverTitle: 'Portfolio · Frontend & IA',
     presentedBy: 'Por',
     indexTitle: 'Contenido.',
     projectWord: 'Proyecto',
     projectsTitle: 'Proyectos',
     helloTitle1: '¡Hola!',
     helloTitle2: 'Soy Rodrigo Puerta',
-    helloLead: 'Desarrollador frontend en Madrid, a medio camino entre el diseño y el código.',
+    helloLead: 'Desarrollador en Madrid. Uso IA para entregar más rápido sin sacrificar calidad de código.',
     doTitle1: 'Lo que hago.',
     doTitle2: '(y disfruto haciendo)',
     doText: 'Construyo interfaces que se sienten rápidas y claras: de la maqueta al último detalle, con componentes cuidados, accesibles y fáciles de mantener.',
@@ -105,7 +106,7 @@ const translations = {
     selectedWorks: 'Selected Works',
     about: 'About',
     location: 'MADRID, ES',
-    available: 'AVAILABLE FOR FREELANCE',
+    available: 'AVAILABLE',
     
     // Projects metadata labels
     media: 'STACK',
@@ -126,14 +127,15 @@ const translations = {
     plataformaWeb: 'WEB PLATFORM',
     
     // About section
-    aboutText: 'Frontend Developer specialized in clean interfaces, fast performance, and high-impact digital experiences. I am passionate about transforming designs into functional and optimized experiences.',
+    aboutText: 'Software developer focused on web and Android. I use AI as a velocity multiplier: more output, same technical standards.',
     experiencia: 'Experience',
     formacion: 'Education',
     stack: 'Stack',
     
     // Experience
     aegon: 'Aegon Insurance',
-    aegonRole: 'Frontend, 2026-Present',
+    aegonRole: 'Frontend Developer',
+    aegonDesc: 'Building Angular web applications for Aegon Spain\'s digital insurance platform. Component development, performance optimization, and REST API integration.',
     fractalia: 'Fractalia Systems',
     fractaliaRole: 'Support & Maintenance, 2023',
     
@@ -170,14 +172,14 @@ const translations = {
     pWorks: 'Works',
     pContact: 'Contact',
     edition: '2026 Edition',
-    coverTitle: 'Frontend development portfolio',
+    coverTitle: 'Portfolio · Frontend & AI',
     presentedBy: 'By',
     indexTitle: 'Contents.',
     projectWord: 'Project',
     projectsTitle: 'Projects',
     helloTitle1: 'Hello!',
     helloTitle2: "I'm Rodrigo Puerta",
-    helloLead: 'Frontend developer based in Madrid, halfway between design and code.',
+    helloLead: 'Developer based in Madrid. I use AI to ship faster without sacrificing code quality.',
     doTitle1: 'What I do.',
     doTitle2: '(and enjoy doing)',
     doText: 'I build interfaces that feel fast and clear: from the mockup to the last detail, with careful, accessible and maintainable components.',

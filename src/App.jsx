@@ -1,11 +1,10 @@
 import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 
 import { LanguageProvider } from './context/LanguageContext';
-import { Album } from './components/album/Album';
+import { Portfolio } from './new/Portfolio';
 
 import './index.css';
 
-// Solo hay una página: cualquier ruta antigua (p. ej. /projects/x) se normaliza a "/"
 if (window.location.pathname !== '/') {
   window.history.replaceState(null, '', '/' + window.location.hash);
 }
@@ -13,12 +12,9 @@ if (window.location.pathname !== '/') {
 function App() {
   return (
     <LanguageProvider>
-      {/* LazyMotion + domAnimation: solo el núcleo de animación que usamos (bundle más pequeño).
-          `strict` avisa si algún componente usa `motion.*` en vez de `m.*`. */}
       <LazyMotion features={domAnimation} strict>
-        {/* Respeta prefers-reduced-motion en todas las animaciones */}
         <MotionConfig reducedMotion="user">
-          <Album />
+          <Portfolio />
         </MotionConfig>
       </LazyMotion>
     </LanguageProvider>

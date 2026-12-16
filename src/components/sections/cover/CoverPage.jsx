@@ -24,7 +24,7 @@ export function CoverPage(props) {
       <div className="cover-bottom">
         <div className="cover-meta">
           <p className="slash-list">
-            <span>Frontend Developer</span><span>Angular &amp; React</span><span>IA</span>
+            <span>Developer</span><span>Frontend · Angular &amp; React</span><span>IA × velocidad</span>
           </p>
           <p className="inline-contact">
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>

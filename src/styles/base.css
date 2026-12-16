@@ -32,11 +32,11 @@
 }
 
 :root {
-  --paper: #f3f2ee;
-  --paper-pure: #fbfaf7;
-  --ink: #151515;
-  --ink-soft: #5e5e5a;            /* 6:1 sobre papel */
-  --rule: rgb(21 21 21 / 0.16);
+  --paper: #0a0906;
+  --paper-pure: #000;
+  --ink: #edece6;
+  --ink-soft: rgba(237, 236, 230, 0.5);
+  --rule: rgba(237, 236, 230, 0.12);
   --blue: #2a2af0;
   --on-blue: #f3f2ee;
 
@@ -48,7 +48,7 @@
   /* Titulares: crecen con el ancho, pero en escritorio también respetan el alto */
   --display: clamp(2.75rem, min(8vw, 13.5vh), 9.5rem);
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 @media (max-width: 1024px) {
