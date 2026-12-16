@@ -266,6 +266,8 @@ body:has(.portfolio) {
 .p-section {
   padding: clamp(5rem, 12vh, 9rem) 0;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 600px;
 }
 
 .p-works-section {
@@ -320,11 +322,11 @@ body:has(.portfolio) {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.9s var(--ease);
 }
 
-.p-spread:hover .p-spread-img img {
-  transform: scale(1.03);
+@media (hover: hover) {
+  .p-spread-img img { transition: transform 0.9s var(--ease); }
+  .p-spread:hover .p-spread-img img { transform: scale(1.03); }
 }
 
 .p-spread--rev .p-spread-img { order: 2; }
@@ -372,21 +374,15 @@ body:has(.portfolio) {
   border-bottom: 1.5px solid currentColor;
   padding-bottom: 0.1em;
   width: fit-content;
-  transition: gap 0.35s var(--ease), color 0.3s;
 }
 
-.p-spread:hover .p-spread-cta {
-  gap: 0.9rem;
-  color: var(--accent);
-}
+.p-spread-arrow { font-size: 1.1em; }
 
-.p-spread-arrow {
-  font-size: 1.1em;
-  transition: transform 0.35s var(--ease);
-}
-
-.p-spread:hover .p-spread-arrow {
-  transform: translate(3px, -3px);
+@media (hover: hover) {
+  .p-spread-cta { transition: gap 0.35s var(--ease), color 0.3s; }
+  .p-spread:hover .p-spread-cta { gap: 0.9rem; color: var(--accent); }
+  .p-spread-arrow { transition: transform 0.35s var(--ease); }
+  .p-spread:hover .p-spread-arrow { transform: translate(3px, -3px); }
 }
 
 /* ── Marquee ── */
@@ -401,7 +397,6 @@ body:has(.portfolio) {
 .p-marquee-track {
   display: inline-flex;
   animation: marquee-run 24s linear infinite;
-  will-change: transform;
 }
 
 .p-marquee span {
