@@ -7,7 +7,7 @@ import { NAV_SCROLL_EVENT } from './Header';
 
 const NAV = [
   { href: '#works',   labelEs: 'Proyectos',    labelEn: 'Projects' },
-  { href: '#stack',   labelEs: 'Stack',         labelEn: 'Stack' },
+  { href: '#stack',   labelEs: 'STACK',         labelEn: 'STACK' },
   { href: '#career',  labelEs: 'Trayectoria',   labelEn: 'Career' },
   { href: '#contact', labelEs: 'Contacto',      labelEn: 'Contact' },
 ];
