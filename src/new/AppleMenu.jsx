@@ -19,7 +19,7 @@ export function AppleMenu({ open, onClose }) {
     onClose();
     setTimeout(() => {
       window.dispatchEvent(new Event(NAV_SCROLL_EVENT));
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      document.querySelector(href)?.scrollIntoView();
     }, 400);
   };
 

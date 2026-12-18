@@ -22,6 +22,17 @@ export function Header({ menuOpen, onMenuToggle }) {
     navLock.current = setTimeout(() => { navLock.current = null; }, 300);
   };
 
+  // Scroll to the section without writing "#section" into the URL.
+  const handleNavClick = (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    lockForNav();
+    target.scrollIntoView(); // smooth via CSS scroll-behavior (respects reduced motion)
+  };
+
   useEffect(() => {
     window.addEventListener(NAV_SCROLL_EVENT, lockForNav);
     return () => {
@@ -75,7 +86,7 @@ export function Header({ menuOpen, onMenuToggle }) {
       >
         <span /><span /><span />
       </button>
-      <nav className="p-header-nav" aria-label="Navegación principal" onClick={lockForNav}>
+      <nav className="p-header-nav" aria-label="Navegación principal" onClick={handleNavClick}>
         <a href="#works">{t('selectedWorks')}</a>
         <a href="#stack">STACK</a>
         <a href="#contact">{t('contact')}</a>
