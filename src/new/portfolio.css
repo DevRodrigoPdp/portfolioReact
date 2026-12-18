@@ -10,6 +10,12 @@ body:has(.portfolio) {
   overflow-x: hidden;
 }
 
+/* Saltos a secciones: suaves y sin quedar tapados por el header fijo */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.portfolio) { scroll-behavior: smooth; }
+}
+.portfolio section[id] { scroll-margin-top: 5rem; }
+
 /* ── Variables ── */
 .portfolio {
   --bg: #edecea;

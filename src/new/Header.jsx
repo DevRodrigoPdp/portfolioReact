@@ -1,8 +1,10 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { m, useScroll, useMotionValueEvent } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 
 const THRESHOLD = 12;
+/** Disparado al navegar a una sección: el header no debe ocultarse por ese scroll. */
+export const NAV_SCROLL_EVENT = 'portfolio:navscroll';
 
 export function Header({ menuOpen, onMenuToggle }) {
   const { language, toggleLanguage, t } = useLanguage();
@@ -11,8 +13,31 @@ export function Header({ menuOpen, onMenuToggle }) {
   // Ref, not a local variable: a plain `let` reset to 0 on every re-render,
   // so each hide/show toggle compared against 0 and the header could bounce.
   const anchor = useRef(0);
+  // While navigating to a section, scroll events come from the jump, not the user.
+  const navLock = useRef(null);
+
+  const lockForNav = () => {
+    setHidden(false);
+    clearTimeout(navLock.current);
+    navLock.current = setTimeout(() => { navLock.current = null; }, 300);
+  };
+
+  useEffect(() => {
+    window.addEventListener(NAV_SCROLL_EVENT, lockForNav);
+    return () => {
+      window.removeEventListener(NAV_SCROLL_EVENT, lockForNav);
+      clearTimeout(navLock.current);
+    };
+  }, []);
 
   useMotionValueEvent(scrollY, 'change', (y) => {
+    if (navLock.current) {
+      // Extend the lock until the (smooth) scroll settles.
+      lockForNav();
+      anchor.current = y;
+      return;
+    }
+
     // Ignore iOS rubber-band overscroll (negative / past-the-end values).
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (y < 0 || y > max) return;
@@ -50,9 +75,9 @@ export function Header({ menuOpen, onMenuToggle }) {
       >
         <span /><span /><span />
       </button>
-      <nav className="p-header-nav" aria-label="Navegación principal">
+      <nav className="p-header-nav" aria-label="Navegación principal" onClick={lockForNav}>
         <a href="#works">{t('selectedWorks')}</a>
-        <a href="#stack">Stack</a>
+        <a href="#stack">STACK</a>
         <a href="#contact">{t('contact')}</a>
       </nav>
       <div className="p-header-actions">

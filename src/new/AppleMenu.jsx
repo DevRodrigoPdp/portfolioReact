@@ -2,6 +2,7 @@ import { m, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { publishedProjects } from '../data/data';
 import { CONTACT } from '../data/contact';
+import { NAV_SCROLL_EVENT } from './Header';
 
 
 const NAV = [
@@ -17,6 +18,7 @@ export function AppleMenu({ open, onClose }) {
   const handleNav = (href) => {
     onClose();
     setTimeout(() => {
+      window.dispatchEvent(new Event(NAV_SCROLL_EVENT));
       document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
     }, 400);
   };
