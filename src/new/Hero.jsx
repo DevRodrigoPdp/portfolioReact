@@ -8,7 +8,6 @@ const CODE_LINES = [
   { type: 'comment', text: '// software-developer.ts' },
   { type: 'blank' },
   { type: 'keyword', text: 'interface', rest: ' Developer {' },
-  { type: 'prop', text: '  name',    value: "'Rodrigo Puerta'" },
   { type: 'prop', text: '  role',    value: "'Software Developer'" },
   { type: 'prop', text: '  web',     value: "['Angular', 'React', 'Next.js']" },
   { type: 'prop', text: '  backend', value: "['Spring Boot', 'Spring AI']" },
@@ -48,7 +47,7 @@ function CodePanel() {
       className="p-hero-right"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 1.2, ease, delay: 2.1 }}
+      transition={{ duration: 1.2, ease, delay: 0 }}
       aria-hidden="true"
     >
       <div className="p-code-chrome">
@@ -89,22 +88,29 @@ export function Hero() {
         className="p-hero-left"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, ease, delay: 2.2 }}
+        transition={{ duration: 0.8, ease, delay: 0.1 }}
       >
         <div className="p-hero-name">
           <m.span
             initial={{ y: 56, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 1.1, ease, delay: 2.3 }}
+            transition={{ duration: 1.1, ease, delay: 0.2 }}
           >
             Rodrigo
           </m.span>
           <m.span
             initial={{ y: 56, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 1.1, ease, delay: 2.42 }}
+            transition={{ duration: 1.1, ease, delay: 0.32 }}
           >
             Puerta
+          </m.span>
+          <m.span
+            initial={{ y: 56, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 1.1, ease, delay: 0.44 }}
+          >
+            Del Pozo
           </m.span>
         </div>
 
@@ -112,7 +118,7 @@ export function Hero() {
           className="p-hero-foot"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 2.7 }}
+          transition={{ duration: 0.9, ease, delay: 0.7 }}
         >
           <div className="p-hero-role">
             <span className="p-hero-role-main">Software Developer</span>

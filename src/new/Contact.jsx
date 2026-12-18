@@ -52,7 +52,7 @@ export function Contact() {
       </m.nav>
 
       <div className="p-footer">
-        <span>Rodrigo Puerta — Portfolio 2026</span>
+        <span>© 2026</span>
         <span>{t('location')}</span>
       </div>
     </section>
